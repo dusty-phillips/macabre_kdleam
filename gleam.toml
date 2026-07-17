@@ -1,0 +1,29 @@
+name = "kdleam"
+version = "0.1.0"
+gleam = ">= 1.14.0"
+description = "KDL v2 parser, serializer, normalizer, and document builder for Gleam"
+licences = ["MIT"]
+repository = { type = "github", user = "barineco", repo = "kdleam" }
+internal_modules = [
+  "kdleam/bignum",
+  "kdleam/comment",
+  "kdleam/normalize",
+  "kdleam/number",
+  "kdleam/parse",
+  "kdleam/scanner",
+  "kdleam/serialize",
+  "kdleam/string",
+]
+# Public modules (not internal): kdleam, kdleam/document, kdleam/error,
+# kdleam/builder, kdleam/value, kdleam/json.
+
+[dependencies]
+gleam_stdlib = ">= 1.0.0 and < 2.0.0"
+
+[dev-dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
+
+[[documentation.pages]]
+title = "日本語"
+path = "readme-ja.html"
+source = "README-ja.md"
