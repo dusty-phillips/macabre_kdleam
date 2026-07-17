@@ -1,5 +1,5 @@
 name = "kdleam"
-version = "0.1.0"
+version = "1.0.0"
 gleam = ">= 1.14.0"
 description = "KDL v2 parser, serializer, normalizer, and document builder for Gleam"
 licences = ["MIT"]
