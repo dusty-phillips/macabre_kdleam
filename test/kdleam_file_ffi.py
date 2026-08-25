@@ -23,3 +23,9 @@ def read_file(path):
             return Ok(f.read())
     except OSError as err:
         return GleamError(err.code if isinstance(err.code, str) else "unknown")
+
+
+def sha256_hex(input: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(input.encode("utf-8")).hexdigest()

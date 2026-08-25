@@ -4,14 +4,17 @@ import gleam/string
 type FileError
 
 @external(erlang, "kdleam_file_ffi", "list_dir")
+@external(python, "kdleam_file_ffi", "list_dir")
 @external(javascript, "./kdleam_file_ffi.mjs", "list_dir")
 fn list_dir(path: String) -> Result(List(String), FileError)
 
 @external(erlang, "kdleam_file_ffi", "read_file")
+@external(python, "kdleam_file_ffi", "read_file")
 @external(javascript, "./kdleam_file_ffi.mjs", "read_file")
 fn read_file(path: String) -> Result(String, FileError)
 
 @external(erlang, "kdleam_file_ffi", "sha256_hex")
+@external(python, "kdleam_file_ffi", "sha256_hex")
 @external(javascript, "./kdleam_file_ffi.mjs", "sha256_hex")
 fn sha256_hex(input: String) -> String
 
