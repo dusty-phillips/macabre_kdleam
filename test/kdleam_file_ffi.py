@@ -19,7 +19,8 @@ def list_dir(path):
 
 def read_file(path):
     try:
-        with open(path, "r", encoding="utf-8") as f:
+        # newline="" preserves CRLF so hashes match byte-for-byte
+        with open(path, "r", encoding="utf-8", newline="") as f:
             return Ok(f.read())
     except OSError as err:
         return GleamError(err.code if isinstance(err.code, str) else "unknown")
