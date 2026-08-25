@@ -182,13 +182,11 @@ fn parse_decimal(
       let as_int = case has_dot || has_exp || string.contains(clean, "+") {
         True -> None
         False ->
-          case decimal_int_fits_i64(clean) {
-            False -> None
-            True ->
-              case int.parse(clean) {
-                Ok(v) -> Some(v)
-                Error(_) -> None
-              }
+          // MACABRE DELTA: the i64 range check is a javascript constraint;
+          // python ints are arbitrary precision like erlang's, so skip it.
+          case int.parse(clean) {
+            Ok(v) -> Some(v)
+            Error(_) -> None
           }
       }
       let as_float = parse_float_number(clean, as_int)
