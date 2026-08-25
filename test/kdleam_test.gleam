@@ -298,7 +298,15 @@ pub fn number_api_test() {
   assert_number(entry_at(entries, 4), "#-inf", None, False)
   assert_number(entry_at(entries, 5), "#nan", None, False)
   assert_number(entry_at(entries, 6), "0x10", Some(16), True)
-  assert_number(entry_at(entries, 7), "922337203685477580799", None, False)
+  // MACABRE DELTA: upstream expects None here because javascript numbers
+  // overflow past 2^63. Python ints are arbitrary precision like erlang's,
+  // so expect the full value with has_float=True.
+  assert_number(
+    entry_at(entries, 7),
+    "922337203685477580799",
+    Some(922337203685477580799),
+    True,
+  )
 }
 
 pub fn non_decimal_int_fill_test() {
