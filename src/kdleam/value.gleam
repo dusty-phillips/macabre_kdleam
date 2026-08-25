@@ -151,12 +151,9 @@ fn value_to_entry(value: Value) -> Result(KdlEntry, ValueError) {
   }
 }
 
-@target(erlang)
-fn is_finite_float(_f: Float) -> Bool {
-  True
-}
-
-@target(javascript)
+// MACABRE DELTA: upstream defines this twice via @target(erlang) and
+// @target(javascript); macabre has no per-target dispatch for python, so use
+// the portable form (x -. x == 0 is False exactly when x is infinite/NaN).
 fn is_finite_float(f: Float) -> Bool {
   f -. f == 0.0
 }
