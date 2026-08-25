@@ -114,29 +114,15 @@ pub fn json_no_runtime_shape_test() {
   json_runtime_shape_contrast()
 }
 
-@target(erlang)
+// MACABRE DELTA: were @target(erlang)/@target(javascript) variant pairs.
+// Python has no kdleam_file_ffi.mjs bindings, so use the erlang behaviour
+// (no-op checks) for both helpers.
 fn json_runtime_shape_contrast() -> Nil {
   Nil
 }
 
-@target(javascript)
-fn json_runtime_shape_contrast() -> Nil {
-  let assert Ok(doc) = kdleam.parse(json_shape_input)
-  let runtime = json_stringify(doc)
-  assert string.contains(runtime, "\"head\"")
-  assert string.contains(runtime, "\"tail\"")
-  assert string.contains(runtime, "{\"0\":")
-}
-
-@target(erlang)
 fn json_parse_ok(output: String) -> Nil {
   assert string.length(output) > 0
-  Nil
-}
-
-@target(javascript)
-fn json_parse_ok(output: String) -> Nil {
-  assert result.is_ok(json_parse(output))
   Nil
 }
 
@@ -333,14 +319,10 @@ pub fn non_decimal_int_fill_test() {
   assert_first_arg_int("node 0xabcdef1234567890\n", big_hex_expected())
 }
 
-@target(erlang)
+// MACABRE DELTA: was @target(erlang)/@target(javascript) variants; python
+// ints are arbitrary precision like erlang's, so use the erlang expectation.
 fn big_hex_expected() -> option.Option(Int) {
   Some(12_379_813_812_177_893_520)
-}
-
-@target(javascript)
-fn big_hex_expected() -> option.Option(Int) {
-  None
 }
 
 fn assert_first_arg_int(input: String, expected: option.Option(Int)) {
